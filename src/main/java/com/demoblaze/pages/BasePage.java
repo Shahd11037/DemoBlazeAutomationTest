@@ -3,6 +3,7 @@ package com.demoblaze.pages;
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -46,7 +47,9 @@ public class BasePage {
     }
 
     protected void mySendKeys(By locator, String text) {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).sendKeys(text);
+        WebElement field = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+        field.clear();
+        field.sendKeys(text);
     }
 
     public String getAlertText() {
@@ -55,6 +58,11 @@ public class BasePage {
         String text = alert.getText();
         alert.accept();
         return text;
+    }
+
+    public void acceptAlert(){
+        wait.until(ExpectedConditions.alertIsPresent());
+        driver.switchTo().alert().accept();
     }
 
 

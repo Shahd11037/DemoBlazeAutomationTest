@@ -25,7 +25,6 @@ public class BaseTest {
     public void setUp(){
         driver = new EdgeDriver();
         driver.manage().window().maximize();
-        driver.get(URL);
 
         soft = new SoftAssert();
         basePage = new BasePage();
@@ -33,6 +32,10 @@ public class BaseTest {
         setUtilityDriver();
         homePage = new HomePage();
 
+    }
+    @BeforeMethod
+    public void goToUrl(){
+        driver.get(URL);
     }
 
     @AfterClass

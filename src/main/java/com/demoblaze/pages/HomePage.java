@@ -16,6 +16,7 @@ public class HomePage extends BasePage{
     private By phoneProductLocator = By.xpath("//a[normalize-space()='Samsung galaxy s6']");
     private By nextBtnLocator = By.xpath("//button[@id='next2']");
     private By macBookMonitorLocator = By.xpath("//*[@id=\"tbodyid\"]/div[1]/div/div/h4/a");
+    private By cartNavLocator = By.xpath("//a[@id='cartur']");
 
 
 
@@ -75,7 +76,10 @@ public class HomePage extends BasePage{
         return new ProductPage();
     }
 
-
+    public CartPage clickOnCartNav(){
+        myClick(cartNavLocator);
+        return new CartPage();
+    }
 
 
 
