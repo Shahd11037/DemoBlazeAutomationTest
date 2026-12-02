@@ -9,61 +9,61 @@ import org.testng.annotations.Test;
 
 public class LoginTest extends BaseTest {
 
-    LoginPage loginPage;
+    private LoginPage loginPage;
 
-    String validUsername;
-    String validPassword = "Test@123";
+    private String validUsername;
+    private String validPassword = "Test@123";
 
     @BeforeClass
     public void createValidUser() {
+        driver.manage().deleteAllCookies();
+        driver.get("https://www.demoblaze.com/");
         validUsername = "maryam" + System.currentTimeMillis();
-        SignUpPage signUpPage = new SignUpPage(driver);
+        SignUpPage signUpPage = new SignUpPage();
         signUpPage.signUp(validUsername, validPassword);
-        signUpPage.getAlertText();
+        signUpPage.acceptSignUpAlert();
     }
 
     @BeforeMethod
     public void openHomePage() {
-        driver.manage().deleteAllCookies();
-        driver.get("https://www.demoblaze.com/");
-        loginPage = new LoginPage(driver);
+        loginPage = new LoginPage();
     }
 
     //AUTH-06 login with valid credentials
     @Test
     public void testLoginWithValidCredentials() {
         loginPage.login(validUsername, validPassword);
-        Assert.assertTrue(loginPage.isWelcomeUserDisplayed());
-        Assert.assertTrue(loginPage.getWelcomeText().contains(validUsername));
+        soft.assertTrue(loginPage.isWelcomeUserDisplayed());
+        soft.assertTrue(loginPage.getWelcomeText().contains(validUsername));
     }
 
     //AUTH-07 login with invalid password
     @Test
     public void testLoginWithInvalidPassword() {
         loginPage.login(validUsername, "wrongPassword123");
-        Assert.assertEquals(loginPage.getAlertText(), "Wrong password.");
+        soft.assertEquals(loginPage.getLoginAlertText(), "Wrong password.");
     }
 
     //AUTH-08 login with unregistered username
     @Test
     public void testLoginWithUnregisteredUsername() {
         loginPage.login("notExistUser" + System.currentTimeMillis(), "Test@123");
-        Assert.assertEquals(loginPage.getAlertText(), "User does not exist.");
+        soft.assertEquals(loginPage.getLoginAlertText(), "User does not exist.");
     }
 
     //AUTH-09 login with empty credentials
     @Test
     public void testLoginWithEmptyCredentials() {
         loginPage.login("", "");
-        Assert.assertEquals(loginPage.getAlertText(), "Please fill out Username and Password.");
+        soft.assertEquals(loginPage.getLoginAlertText(), "Please fill out Username and Password.");
     }
 
     //AUTH-10 logout successfully
     @Test
     public void testLogoutSuccessfully() {
         loginPage.login(validUsername, validPassword);
-        Assert.assertTrue(loginPage.isWelcomeUserDisplayed());
+        soft.assertTrue(loginPage.isWelcomeUserDisplayed());
         loginPage.clickOnLogout();
-        Assert.assertTrue(loginPage.isLoginLinkDisplayed());
+        soft.assertTrue(loginPage.isLoginLinkDisplayed());
     }
 }

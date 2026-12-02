@@ -22,12 +22,6 @@ public class BasePage {
         action = new Actions(driver);
     }
 
-//    public BasePage(WebDriver driver) {
-//        this.driver = driver;
-//        wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-//        action = new Actions(driver);
-//    }
-
     protected Boolean isElementDisplayed(By locator){
         return wait.until(
                 ExpectedConditions.visibilityOfElementLocated(locator)).isDisplayed();
@@ -52,7 +46,7 @@ public class BasePage {
         field.sendKeys(text);
     }
 
-    public String getAlertText() {
+    protected String getAlertText() {
         wait.until(ExpectedConditions.alertIsPresent());
         Alert alert = driver.switchTo().alert();
         String text = alert.getText();
@@ -60,7 +54,7 @@ public class BasePage {
         return text;
     }
 
-    public void acceptAlert(){
+    protected void acceptAlert(){
         wait.until(ExpectedConditions.alertIsPresent());
         driver.switchTo().alert().accept();
     }

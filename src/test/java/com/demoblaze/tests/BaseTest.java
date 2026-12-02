@@ -35,6 +35,7 @@ public class BaseTest {
     }
     @BeforeMethod
     public void goToUrl(){
+        driver.manage().deleteAllCookies();
         driver.get(URL);
     }
 

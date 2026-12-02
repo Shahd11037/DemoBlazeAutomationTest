@@ -58,5 +58,9 @@ public class LoginPage extends BasePage {
         enterPassword(password);
         clickOnLoginButton();
     }
+
+    public String getLoginAlertText(){
+        return getAlertText();
+    }
 }
 

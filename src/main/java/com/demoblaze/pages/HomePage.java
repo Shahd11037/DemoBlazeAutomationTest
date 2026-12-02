@@ -12,11 +12,29 @@ public class HomePage extends BasePage{
     private By phonesCategoryLocator = By.xpath("//div[@id='contcont']//a[2]");
     private By laptopsCategoryLocator = By.xpath("//div[@id='contcont']//a[3]");
     private By monitorsCategoryLocator = By.xpath("//div[@id='contcont']//a[4]");
+
     private By laptopProductLocator = By.xpath("//a[normalize-space()='Sony vaio i5']");
     private By phoneProductLocator = By.xpath("//a[normalize-space()='Samsung galaxy s6']");
     private By nextBtnLocator = By.xpath("//button[@id='next2']");
     private By macBookMonitorLocator = By.xpath("//*[@id=\"tbodyid\"]/div[1]/div/div/h4/a");
     private By cartNavLocator = By.xpath("//a[@id='cartur']");
+
+
+    //nav
+    private By cartLinkLocator = By.xpath("//a[@id='cartur']");
+    private By homeLinkLocator = By.xpath("//a[@class='nav-link' and contains(.,'Home')]");
+
+    //clicking on Cart in the navbar
+    public CartPage clickOnCartLink() {
+        myClick(cartLinkLocator);
+        return new CartPage();
+    }
+
+    //going back to the home page
+    public void clickOnHomeLink() {
+        myClick(homeLinkLocator);
+    }
+
 
 
 
@@ -53,6 +71,7 @@ public class HomePage extends BasePage{
         scrollToElementJS(nextBtnLocator);
         myClick(laptopsCategoryLocator);
     }
+
     //to see if phones or laptops are displayed
     public boolean isPhoneProductDisplayed(){
         scrollToElementJS(nextBtnLocator);
@@ -81,6 +100,10 @@ public class HomePage extends BasePage{
         return new CartPage();
     }
 
-
+    //=------------------------------= mar
+    public ProductPage openLaptopProduct() {
+        myClick(laptopProductLocator);
+        return new ProductPage();
+    }
 
 }

@@ -44,16 +44,7 @@ public class HomePageTests extends BaseTest{
                 "There is a phone product in the Monitors category");
     }
 
-//    @Test(priority = 3)
-//    public void verifyClickingNextAndPrevious() throws InterruptedException {
-//        HomePage homePage = new HomePage();
-//        soft.assertTrue(homePage.isPhoneProductDisplayed());
-//        homePage.clickNextBtn();
-//        homePage.isMonitorProductDisplayed();
-////        soft.assertTrue(homePage.isMonitorProductDisplayed(),
-////                "We are not in the next page");
-//
-//    }
+
 
 
 

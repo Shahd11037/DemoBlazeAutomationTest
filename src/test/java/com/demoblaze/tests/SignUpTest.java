@@ -7,12 +7,11 @@ import org.testng.annotations.Test;
 
 public class SignUpTest extends BaseTest {
 
-    SignUpPage signUpPage;
+    private SignUpPage signUpPage;
 
     @BeforeMethod
     public void openHomePage() {
-        driver.get("https://www.demoblaze.com/");
-        signUpPage = new SignUpPage(driver);
+        signUpPage = new SignUpPage();
     }
 
     //AUTH-01 successful registration
@@ -20,7 +19,7 @@ public class SignUpTest extends BaseTest {
     public void testSuccessfulRegistration() {
         String username = "maryam" + System.currentTimeMillis();
         signUpPage.signUp(username, "Test@123");
-        Assert.assertEquals(signUpPage.getAlertText(), "Sign up successful.");
+        Assert.assertEquals(signUpPage.getSignUpAlertText(), "Sign up successful.");
     }
 
     //AUTH-02 register with existing username
@@ -28,18 +27,18 @@ public class SignUpTest extends BaseTest {
     public void testRegisterWithExistingUsername() {
         String username = "maryam" + System.currentTimeMillis();
         signUpPage.signUp(username, "Test@123");
-        signUpPage.getAlertText();
+        signUpPage.acceptSignUpAlert();
 
         driver.navigate().refresh();
         signUpPage.signUp(username, "Test@123");
-        Assert.assertEquals(signUpPage.getAlertText(), "This user already exist.");
+        Assert.assertEquals(signUpPage.getSignUpAlertText(), "This user already exist.");
     }
 
     //AUTH-03 register with empty username
     @Test
     public void testRegisterWithEmptyUsername() {
         signUpPage.signUp("", "Test@123");
-        Assert.assertEquals(signUpPage.getAlertText(), "Please fill out Username and Password.");
+        Assert.assertEquals(signUpPage.getSignUpAlertText(), "Please fill out Username and Password.");
     }
 
     //AUTH-04 register with empty password
@@ -47,13 +46,13 @@ public class SignUpTest extends BaseTest {
     public void testRegisterWithEmptyPassword() {
         String username = "maryam" + System.currentTimeMillis();
         signUpPage.signUp(username, "");
-        Assert.assertEquals(signUpPage.getAlertText(), "Please fill out Username and Password.");
+        Assert.assertEquals(signUpPage.getSignUpAlertText(), "Please fill out Username and Password.");
     }
 
     //AUTH-05 register with both fields empty
     @Test
     public void testRegisterWithBothFieldsEmpty() {
         signUpPage.signUp("", "");
-        Assert.assertEquals(signUpPage.getAlertText(), "Please fill out Username and Password.");
+        Assert.assertEquals(signUpPage.getSignUpAlertText(), "Please fill out Username and Password.");
     }
 }
