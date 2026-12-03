@@ -16,6 +16,7 @@ public class CartTest extends BaseTest {
 
     //to add the phone to the cart
     private void addPhoneToCart() {
+        homePage.clickOnHomeLink();
         homePage.clickOnPhonesCategory();
         productPage = homePage.clickOnPhoneProduct();
         productPage.clickAddToCart();
@@ -24,6 +25,7 @@ public class CartTest extends BaseTest {
 
     //to add the laptop to the cart
     private void addLaptopToCart() {
+        homePage.clickOnHomeLink();
         homePage.clickOnLaptopsCategory();
         productPage = homePage.openLaptopProduct();
         productPage.clickAddToCart();
